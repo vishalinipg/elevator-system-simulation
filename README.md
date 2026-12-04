@@ -194,14 +194,14 @@ Key symbols in [`elevator_simulation.c`](elevator_simulation.c):
 
 ## Complexity Analysis
 
-For $N$ valid floor requests, assuming $N \le \text{MAX\_QUEUE}$ and deferred reversals fit within $\text{MAX\_STACK}$:
+For `N` valid floor requests, assuming `N <= MAX_QUEUE` and deferred reversals fit within `MAX_STACK`:
 
 | Operation / Phase | Time Complexity | Space Complexity | Notes |
 | :--- | :---: | :---: | :--- |
-| Floor validation (`validFloor`) | $O(1)$ | $O(1)$ | Constant-time range check |
-| Queue operations (`enqueue`, `dequeue`, `peekQueue`) | $O(1)$ | $O(\text{MAX\_QUEUE})$ | Fixed-size circular buffer |
-| Stack operations (`push`, `pop`) | $O(1)$ | $O(\text{MAX\_STACK})$ | Fixed-size top-indexed array |
-| Full request processing (`processRequests`) | $O(N)$ | $O(N)$ | Auxiliary storage is bounded by `MAX_QUEUE + MAX_STACK` ($O(N)$ worst-case in number of accepted requests); each request is dequeued once and at most stacked once |
+| Floor validation (`validFloor`) | `O(1)` | `O(1)` | Constant-time range check |
+| Queue operations (`enqueue`, `dequeue`, `peekQueue`) | `O(1)` | `O(MAX_QUEUE)` | Fixed-size circular buffer |
+| Stack operations (`push`, `pop`) | `O(1)` | `O(MAX_STACK)` | Fixed-size top-indexed array |
+| Full request processing (`processRequests`) | `O(N)` | `O(N)` | Auxiliary storage is bounded by `MAX_QUEUE + MAX_STACK` (`O(N)` worst-case in number of accepted requests); each request is dequeued once and at most stacked once |
 
 > **Capacity limitation:** Because buffers are statically sized (`MAX_QUEUE` and `MAX_STACK`), requests exceeding capacity are rejected with an overflow message rather than dynamically resized.
 
